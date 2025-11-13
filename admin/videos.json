@@ -1,0 +1,22 @@
+{
+  "videos": [
+    {
+      "id": "f1",
+      "url": "/uploads/filhote1.mp4",
+      "caption": "Filhote 1 - brincalh\u00e3o",
+      "tags": [
+        "pequeno",
+        "ativo"
+      ]
+    },
+    {
+      "id": "f2",
+      "url": "/uploads/filhote2.mp4",
+      "caption": "Filhote 2 - calmo",
+      "tags": [
+        "m\u00e9dio",
+        "calmo"
+      ]
+    }
+  ]
+}

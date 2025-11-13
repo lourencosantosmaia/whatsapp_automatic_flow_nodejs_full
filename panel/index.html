@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Painel - Vídeos</title></head>
+<body>
+<h1>Painel de Vídeos</h1>
+<form id="addUrl">
+  <label>Vídeo (URL): <input type="text" id="url" size="60"></label><br>
+  <label>Legenda: <input type="text" id="caption" size="40"></label><br>
+  <button type="submit">Adicionar por URL</button>
+</form>
+<hr>
+<form id="uploadForm" enctype="multipart/form-data" method="post" action="/panel/upload" >
+  <label>Enviar arquivo de vídeo: <input type="file" name="file"></label>
+  <button type="submit">Enviar</button>
+</form>
+<hr>
+<h2>Vídeos atuais</h2>
+<ul id="list"></ul>
+<script>
+async function refresh(){ const res = await fetch('/admin/videos'); const data = await res.json(); const ul = document.getElementById('list'); ul.innerHTML=''; data.videos.forEach(v=>{ const li = document.createElement('li'); li.innerHTML = `<b>${v.id}</b> - <a href="${v.url}" target="_blank">${v.url}</a> - ${v.caption}`; ul.appendChild(li); }); }
+document.getElementById('addUrl').addEventListener('submit', async (e)=>{ e.preventDefault(); const url = document.getElementById('url').value; const caption = document.getElementById('caption').value; const res = await fetch('/admin/videos'); const data = await res.json(); data.videos.push({ id: 'v'+Date.now(), url, caption, tags:[] }); await fetch('/admin/videos', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); document.getElementById('url').value=''; document.getElementById('caption').value=''; refresh(); });
+refresh();
+</script>
+</body>
+</html>

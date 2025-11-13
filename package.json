@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp_automatic_flow_nodejs_full",
+  "version": "0.3.0",
+  "description": "WhatsApp flow with provider factory (360Dialog/WATI/TakeBlip) and admin web panel + followups",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.1",
+    "dotenv": "^16.0.3",
+    "axios": "^1.4.0",
+    "uuid": "^9.0.0",
+    "multer": "^1.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "author": "Louren\u00e7o Maia",
+  "license": "MIT"
+}
